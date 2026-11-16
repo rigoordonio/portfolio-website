@@ -580,7 +580,7 @@ footer{padding-block:64px 28px;color:var(--ink-2);font-size:14px}
       {"title": "AI data assistant in Forecast Analytics", "org": "Personal · live app", "outcome": "Ask-the-data chat built into my forecasting dashboard: answers plain-language questions from the live data, draws charts, runs Monte Carlo and anomaly checks, and traces every figure it quotes back to the data.", "tags": ["Gemini", "Tool calling", "TypeScript"], "href": "https://business-forecasting-project.onrender.com/"},
       {"title": "AI assistant on Data Lake & Teams", "org": "EnerMech · in progress", "outcome": "Retrieves and analyses company data from inside Microsoft Teams.", "tags": ["RAG", "Data Lake", "Microsoft Teams"]},
       {"title": "Ask-the-Pipeline RAG Assistant", "org": "Demo · in progress", "outcome": "Plain-language questions over pipeline data and SOPs, with sources cited.", "tags": ["RAG", "SQL", "Teams"], "href": "#ai-portfolio"},
-      {"title": "Budget vs Actual Variance Explainer", "org": "Demo · in progress", "outcome": "AI-drafted commentary for each monthly budget-vs-actual variance.", "tags": ["Power BI", "LLM"], "href": "#ai-portfolio"},
+      {"title": "Budget vs Actual Variance Explainer", "org": "Personal · live app", "outcome": "Actual vs target commentary in the Forecast Analytics dashboard: headline, where the gap is, why and outlook, rewritten as the filters change.", "tags": ["React", "TypeScript", "FP&A"], "href": "https://business-forecasting-project.onrender.com/"},
       {"title": "AI Opportunity Intelligence Agent", "org": "Personal · GitHub", "outcome": "Daily briefing on five energy accounts: collects public news, scores each opportunity with a local Qwen model and emails a summary.", "tags": ["Python", "Ollama", "Qwen3"], "href": "https://github.com/rigoordonio/ai-opportunity-intelligence-agent"},
       {"title": "LinkedIn Job Match", "org": "Personal · GitHub", "outcome": "Claude Code skill that ranks fresh remote LinkedIn jobs against a CV and emails the best matches each morning.", "tags": ["Claude Code", "Python", "Gmail"], "href": "https://github.com/rigoordonio/linkedin-job-match"},
       {"title": "Weekly Oil & Gas AI Post", "org": "Personal · GitHub", "outcome": "Claude Code skill that drafts a weekly LinkedIn post on oil and gas AI news and publishes only after email approval.", "tags": ["Claude Code", "Composio", "LinkedIn"], "href": "https://github.com/rigoordonio/weekly-oilgas-ai-post"}
@@ -1050,7 +1050,7 @@ openFromHash();
 const projects=[
   ['Pipeline Health Command Center','BI reporting','Funnel, win rate, conversion, gap-to-target and forecast accuracy in one dashboard.','Power BI on a synthetic CRM dataset with KPI definitions',true],
   ['Ask-the-Pipeline RAG Assistant','RAG','Plain-language questions over pipeline data, SOPs and governance rules, with sources cited.','Document retrieval plus SQL tool calls, in web chat or Teams',true],
-  ['Budget vs Actual Variance Explainer','FP&A + AI','Monthly budget vs actual with an AI-drafted commentary for each variance.','Excel or Power BI model plus an LLM summary step',true],
+  ['Budget vs Actual Variance Explainer','FP&A + AI','Actual vs target commentary that follows the dashboard filters: headline, where the gap is, why and outlook.','Live in Forecast Analytics: React and TypeScript, figures tested against the KPI cards','Live'],
   ['Sales-to-Revenue Forecast with ML','Machine learning','Booking and revenue forecast blending pipeline stage probability with history.','Python or Databricks notebook vs a weighted-pipeline baseline'],
   ['Win-Probability Scoring','Machine learning','Scores each opportunity by likelihood to win from stage, age, value and region.','Gradient-boosted model plus a Power BI drivers page'],
   ['Pipeline Hygiene Bot','CRM automation','Flags stale opportunities, missing fields and stage breaches, and emails the owner.','Salesforce or HubSpot sandbox with Power Automate or n8n'],
@@ -1061,7 +1061,7 @@ const esc=s=>s.replace(/&/g,'&amp;');
 const spark=i=>{let s=i*31+5;const rr=()=>(s=(s*16807)%2147483647)/2147483647;const p=[];for(let k=0;k<=20;k++)p.push(`${k*15},${(48-k*1.3-rr()*18).toFixed(1)}`);
   return `<svg class="spark" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><polyline points="${p.join(' ')}" fill="none" stroke="#ff5a1f" stroke-width="2" vector-effect="non-scaling-stroke"/><line x1="0" y1="63" x2="300" y2="63" stroke="#e4e3df"/></svg>`};
 const deck=$('#deck');
-deck.innerHTML=projects.map((p,i)=>`<article class="pcard" aria-hidden="${i?'true':'false'}"><div class="top"><span class="area">${esc(p[1])}</span><span class="badge">${p[4]?'Start here':'Demo'}</span></div>${spark(i)}<h3>${esc(p[0])}</h3><p>${p[2]}</p><div class="build"><span>Build:</span> ${p[3]}</div></article>`).join('');
+deck.innerHTML=projects.map((p,i)=>`<article class="pcard" aria-hidden="${i?'true':'false'}"><div class="top"><span class="area">${esc(p[1])}</span><span class="badge">${p[4]===true?'Start here':p[4]||'Demo'}</span></div>${spark(i)}<h3>${esc(p[0])}</h3><p>${p[2]}</p><div class="build"><span>Build:</span> ${p[3]}</div></article>`).join('');
 const pcs=[...deck.children];let top=0;
 const layout=(fly)=>{pcs.forEach((c,i)=>{const d=(i-top+pcs.length)%pcs.length;
   c.style.zIndex=pcs.length-d;c.setAttribute('aria-hidden',d?'true':'false');
